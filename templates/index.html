@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Void Vault</title>
+    <style>
+        body { background-color: #0a0a0a; color: #eee; font-family: sans-serif; display: flex; flex-direction: column; align-items: center; padding-top: 50px; }
+        .box { background: #111; padding: 25px; border: 1px solid #333; border-radius: 10px; width: 350px; }
+        input { width: 100%; padding: 10px; margin: 8px 0; background: #222; border: 1px solid #444; color: #fff; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background: #fff; color: #000; border: none; cursor: pointer; font-weight: bold; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1 style="text-align: center;">VOID VAULT</h1>
+        
+        <form action="/register" method="post">
+            <input type="text" name="username" placeholder="New Username" required>
+            <input type="password" name="password" placeholder="Master Password" required>
+            <button type="submit">REGISTER</button>
+        </form>
+
+        <hr style="border: 0.5px solid #333; margin: 25px 0;">
+
+        <form action="/add_password" method="post">
+            <input type="text" name="username" placeholder="Your Username" required>
+            <input type="text" name="service" placeholder="Service (e.g. Gmail)" required>
+            <input type="password" name="raw_pass" placeholder="Password to Encrypt" required>
+            <button type="submit">SAVE SECURELY</button>
+        </form>
+
+        {% if vault %}
+        <div style="margin-top: 20px;">
+            <h3>Vault for {{ user }}:</h3>
+            {% for item in vault %}
+                <p style="background: #222; padding: 5px; border-left: 2px solid #fff;">
+                    <b>{{ item.service }}:</b> {{ item.pass[:15] }}...
+                </p>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
